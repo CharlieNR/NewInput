@@ -2,10 +2,7 @@
 
 A lightweight Python package that adds convenient transformations and validation to ordinary terminal input, with type information for editor autocomplete and IntelliSense.
 
-
 ## Install
-
-Install directly from this GitHub repository:
 
 ```bash
 python -m pip install git+https://github.com/CharlieNR/NewInput.git
@@ -13,35 +10,17 @@ python -m pip install git+https://github.com/CharlieNR/NewInput.git
 
 ## Update
 
-To install the latest version from the GitHub repository, run this in your terminal:
-
 ```bash
 python -m pip install --upgrade git+https://github.com/CharlieNR/NewInput.git
 ```
 
-This updates the package in the Python environment associated with the `python` command.
-
 ## Check the installed version
-
-Run this in your terminal:
 
 ```bash
 newimport --version
 ```
 
-It prints the installed NewInput version:
-
-```text
-newimport 2026.1.2.0
-```
-
-You can also check it from Python:
-
-```python
-import newinput as ni
-
-print(ni.__version__)
-```
+Current version: `2026.1.3.0`. You can also check it in Python with `ni.__version__`.
 
 ## Usage
 
@@ -60,20 +39,29 @@ age = ni.integer("Enter your age: ")
 address = ni.email("Enter your email: ")
 confirmed = ni.yesno("Continue? ")
 
-print(name, code, shout, title)
-print(price, age, address, confirmed)
+secret = ni.password("Password: ")
+colour = ni.choice("Choose a colour: ", ["Red", "Green", "Blue"])
+rating = ni.range("Rate from 1 to 5: ", 1, 5)
+telephone = ni.phone("Phone number: ")
+
+username = ni.custom(
+    "Username: ",
+    lambda value: len(value) >= 4 and value.isalnum(),
+    error_message="Use at least four letters or numbers.",
+)
 ```
 
 ## Input modes
 
 ### Text transformations
 
-| Function | Behaviour | Example |
-| --- | --- | --- |
-| `ni.cap(prompt)` | Uppercases the first character and preserves the rest | `cHaRlIe` → `CHaRlIe` |
-| `ni.lower(prompt)` | Converts the entire response to lowercase | `HELLO` → `hello` |
-| `ni.upper(prompt)` | Converts the entire response to uppercase | `hello` → `HELLO` |
-| `ni.title(prompt)` | Converts text to title case | `john smith` → `John Smith` |
+| Function | Behaviour |
+| --- | --- |
+| `ni.cap(prompt)` | Uppercases the first character and preserves the rest |
+| `ni.lower(prompt)` | Converts the entire response to lowercase |
+| `ni.upper(prompt)` | Converts the entire response to uppercase |
+| `ni.title(prompt)` | Converts text to title case |
+| `ni.input(prompt)` | Ordinary Python input; does not transform the response |
 
 ### Validated input
 
@@ -84,13 +72,56 @@ Invalid entries display an error and repeat the same prompt until a valid respon
 | `ni.number(prompt)` | Accepts finite numbers, including decimals | `float` |
 | `ni.integer(prompt)` | Accepts whole numbers | `int` |
 | `ni.email(prompt)` | Checks basic email-address formatting | `str` |
-| `ni.yesno(prompt)` | Accepts `yes`, `no`, `y` or `n`, case-insensitively | `bool` |
+| `ni.yesno(prompt)` | Accepts yes/no/y/n, case-insensitively; yes is `True` | `bool` |
+| `ni.choice(prompt, options)` | Accepts one exact, case-sensitive option | `str` |
+| `ni.range(prompt, minimum, maximum)` | Accepts a finite number within inclusive bounds | `float` |
+| `ni.phone(prompt)` | Checks basic phone formatting and a 7–15 digit length | `str` |
+| `ni.custom(prompt, validator)` | Accepts input when the supplied function returns `True` | `str` |
 
-For `yesno`, yes/y returns `True`; no/n returns `False`.
+### Password input
 
-## Normal input
+`ni.password(prompt)` uses Python's `getpass` module so typed characters are not displayed in supported terminals. Some IDE consoles and terminals cannot hide password input; Python may warn and fall back to visible input.
 
-`ni.input(prompt)` behaves like Python's normal `input()` and does not transform the response.
+### Custom error messages
+
+All validated helpers accept an optional keyword-only `error_message` argument. It replaces the default message printed after invalid input:
+
+```python
+age = ni.integer(
+    "Age: ",
+    error_message="Please enter your age as a whole number.",
+)
+
+rating = ni.range(
+    "Rating: ",
+    1,
+    10,
+    error_message="Enter a value from 1 to 10.",
+)
+```
+
+### Custom validation
+
+Pass a function that accepts the entered string and returns `True` when it is valid or `False` when it is not. The original string is returned unchanged when accepted. A validator may also raise `ValueError` to reject an entry.
+
+```python
+def is_postcode(value: str) -> bool:
+    return len(value.strip()) >= 5
+
+postcode = ni.custom(
+    "Postcode: ",
+    is_postcode,
+    error_message="That postcode is too short.",
+)
+```
+
+## Notes
+
+- `choice` matches options exactly and is case-sensitive. The entered response is stripped of surrounding whitespace before matching.
+- `range` accepts decimal values and returns a `float`; the minimum and maximum are inclusive.
+- `phone` checks formatting only. It does not establish that a number exists, is active, or belongs to a particular person.
+- `email` performs a basic format check, not full email-address verification.
+- `password` is intended for terminal input, not graphical application password fields.
 
 ## Requirements
 
