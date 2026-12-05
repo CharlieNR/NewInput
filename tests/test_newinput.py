@@ -59,6 +59,51 @@ class NewInputTests(unittest.TestCase):
             with patch("builtins.print"):
                 self.assertTrue(ni.yesno("Continue? "))
 
+    def test_password_uses_getpass(self):
+        with patch("newinput.password.getpass.getpass", return_value="secret") as mocked:
+            self.assertEqual(ni.password("Password: "), "secret")
+            mocked.assert_called_once_with("Password: ")
+
+    def test_choice_returns_selected_option(self):
+        with patch.object(builtins, "input", side_effect=["purple", "Green"]):
+            with patch("builtins.print"):
+                self.assertEqual(ni.choice("Colour: ", ["Red", "Green"]), "Green")
+
+    def test_choice_requires_nonempty_options(self):
+        with self.assertRaises(ValueError):
+            ni.choice("Colour: ", [])
+
+    def test_range_is_inclusive_and_returns_float(self):
+        with patch.object(builtins, "input", return_value="5"):
+            self.assertEqual(ni.range("Rating: ", 1, 5), 5.0)
+
+    def test_range_retries_out_of_bounds(self):
+        with patch.object(builtins, "input", side_effect=["6", "3"]):
+            with patch("builtins.print"):
+                self.assertEqual(ni.range("Rating: ", 1, 5), 3.0)
+
+    def test_range_rejects_reversed_bounds(self):
+        with self.assertRaises(ValueError):
+            ni.range("Rating: ", 5, 1)
+
+    def test_phone_retries_invalid_number(self):
+        with patch.object(builtins, "input", side_effect=["123", "+44 7700 900123"]):
+            with patch("builtins.print"):
+                self.assertEqual(ni.phone("Phone: "), "+44 7700 900123")
+
+    def test_custom_validator_retries_then_returns_original(self):
+        with patch.object(builtins, "input", side_effect=["ab", "valid123"]):
+            with patch("builtins.print"):
+                result = ni.custom("Code: ", lambda value: len(value) >= 5,
+                                   error_message="Too short.")
+        self.assertEqual(result, "valid123")
+
+    def test_custom_error_message_is_used(self):
+        with patch.object(builtins, "input", side_effect=["bad", "2"]):
+            with patch("builtins.print") as mocked:
+                self.assertEqual(ni.integer("Age: ", error_message="Try again."), 2)
+        mocked.assert_called_once_with("Try again.")
+
     def test_plain_input_does_not_transform(self):
         with patch.object(builtins, "input", return_value="cHaRlIe"):
             self.assertEqual(ni.input("Text: "), "cHaRlIe")
