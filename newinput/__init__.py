@@ -1,27 +1,26 @@
 """NewInput: predictable wrappers around Python's input()."""
 
 from .cap import input as cap
+from .choice import input as choice
+from .custom import input as custom
 from .email import input as email
 from .integer import input as integer
 from .lower import input as lower
 from .number import input as number
+from .password import input as password
+from .phone import input as phone
+from .range import input as range
 from .title import input as title
 from .upper import input as upper
 from .yesno import input as yesno
 
 __all__ = [
-    "cap",
-    "lower",
-    "upper",
-    "title",
-    "number",
-    "integer",
-    "email",
-    "yesno",
-    "input",
+    "cap", "lower", "upper", "title", "number", "integer",
+    "email", "yesno", "password", "choice", "range", "phone",
+    "custom", "input",
 ]
 
-__version__ = "2026.1.2.0"
+__version__ = "2026.1.3.0"
 
 
 def input(prompt: str = "") -> str:
