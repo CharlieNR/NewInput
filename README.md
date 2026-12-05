@@ -1,6 +1,6 @@
 # NewInput
 
-A tiny Python package that makes it easy to normalise text returned by `input()`.
+A lightweight Python package that adds convenient transformations and validation to ordinary terminal input.
 
 ## Install
 
@@ -19,30 +19,45 @@ import newinput as ni
 
 name = ni.cap.input("Enter your name: ")
 code = ni.lower.input("Enter your code: ")
-unchanged = ni.input("Enter some text: ")
+shout = ni.upper.input("Enter a word: ")
+title = ni.title.input("Enter a title: ")
 
-print(name)
-print(code)
-print(unchanged)
+price = ni.number.input("Enter a price: ")
+age = ni.integer.input("Enter your age: ")
+address = ni.email.input("Enter your email: ")
+confirmed = ni.yesno.input("Continue? ")
+
+print(name, code, shout, title)
+print(price, age, address, confirmed)
 ```
 
-### Input modes
+## Input modes
 
-| Function | Behaviour |
-| --- | --- |
-| `ni.cap.input(prompt)` | Uppercases the first character and preserves the rest |
-| `ni.lower.input(prompt)` | Converts the entire response to lowercase |
-| `ni.input(prompt)` | Behaves like normal Python `input()` |
+### Text transformations
 
-Examples:
+| Function | Behaviour | Example |
+| --- | --- | --- |
+| `ni.cap.input(prompt)` | Uppercases the first character and preserves the rest | `cHaRlIe` → `CHaRlIe` |
+| `ni.lower.input(prompt)` | Converts the entire response to lowercase | `HELLO` → `hello` |
+| `ni.upper.input(prompt)` | Converts the entire response to uppercase | `hello` → `HELLO` |
+| `ni.title.input(prompt)` | Converts text to title case | `john smith` → `John Smith` |
 
-- `charlie` with `ni.cap.input()` becomes `Charlie`.
-- `cHaRlIe` with `ni.cap.input()` becomes `CHaRlIe`.
-- `HELLO123` with `ni.lower.input()` becomes `hello123`.
+### Validated input
 
-## Important note
+Invalid entries display an error and repeat the same prompt until a valid response is entered.
 
-These functions transform the returned string after the user presses Enter. They do not change the characters displayed while the user is typing.
+| Function | Behaviour | Return type |
+| --- | --- | --- |
+| `ni.number.input(prompt)` | Accepts finite numbers, including decimals | `float` |
+| `ni.integer.input(prompt)` | Accepts whole numbers | `int` |
+| `ni.email.input(prompt)` | Checks basic email-address formatting | `str` |
+| `ni.yesno.input(prompt)` | Accepts `yes`, `no`, `y` or `n`, case-insensitively | `bool` |
+
+For `yesno`, yes/y returns `True`; no/n returns `False`.
+
+## Normal input
+
+`ni.input(prompt)` behaves like Python's normal `input()` and does not transform the response.
 
 ## Requirements
 
