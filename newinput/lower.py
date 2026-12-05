@@ -4,5 +4,5 @@ import builtins
 
 
 def input(prompt: str = "") -> str:
-    """Read input and convert the entire response to lowercase."""
+    """Convert the entire response to lowercase."""
     return builtins.input(prompt).lower()
