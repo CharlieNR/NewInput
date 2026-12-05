@@ -7,6 +7,6 @@ def _to_integer(value: str) -> int:
     return int(value.strip())
 
 
-def input(prompt: str = "") -> int:
+def input(prompt: str = "", *, error_message: str = "Please enter a whole number.") -> int:
     """Return an integer, repeating the prompt when input is invalid."""
-    return retry_input(prompt, _to_integer, "Please enter a whole number.")
+    return retry_input(prompt, _to_integer, error_message)
