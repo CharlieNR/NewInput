@@ -7,7 +7,31 @@ A lightweight Python package that adds convenient transformations and validation
 Install directly from this GitHub repository:
 
 ```bash
-python -m pip install git+https://github.com/CharlieNR/NewImport.git
+python -m pip install git+https://github.com/CharlieNR/NewInput.git
+```
+
+## Update
+
+To install the latest version from the GitHub repository, run this in your terminal:
+
+```bash
+python -m pip install --upgrade git+https://github.com/CharlieNR/NewInput.git
+```
+
+This updates the installed package in the Python environment associated with the `python` command.
+
+## Check the installed version
+
+After installing NewInput, run:
+
+```bash
+newimport --version
+```
+
+It prints the installed NewInput version, for example:
+
+```text
+newimport 1.1.0
 ```
 
 ## Usage
