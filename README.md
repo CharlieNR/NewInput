@@ -20,7 +20,7 @@ python -m pip install --upgrade git+https://github.com/CharlieNR/NewInput.git
 newimport --version
 ```
 
-Current version: `2026.1.3.0`. You can also check it in Python with `ni.__version__`.
+Current version: `2026.1.4.0`. You can also check it in Python with `ni.__version__`.
 
 ## Usage
 
@@ -39,7 +39,8 @@ age = ni.integer("Enter your age: ")
 address = ni.email("Enter your email: ")
 confirmed = ni.yesno("Continue? ")
 
-secret = ni.password("Password: ")
+secret = ni.blanks("Password: ")
+visible_masked_secret = ni.star("Password: ")
 colour = ni.choice("Choose a colour: ", ["Red", "Green", "Blue"])
 rating = ni.range("Rate from 1 to 5: ", 1, 5)
 telephone = ni.phone("Phone number: ")
@@ -80,7 +81,21 @@ Invalid entries display an error and repeat the same prompt until a valid respon
 
 ### Password input
 
-`ni.password(prompt)` uses Python's `getpass` module so typed characters are not displayed in supported terminals. Some IDE consoles and terminals cannot hide password input; Python may warn and fall back to visible input.
+| Function | Behaviour |
+| --- | --- |
+| `ni.blanks(prompt)` | Hides all typed characters. Returns the actual text entered |
+| `ni.star(prompt)` | Displays one asterisk (`*`) per typed character, but returns the actual text entered |
+| `ni.password(prompt)` | Backwards-compatible alias for `ni.blanks(prompt)` |
+
+Both functions return a normal Python string. For example:
+
+```python
+password = ni.star("Enter password: ")
+# The terminal displays: ********
+# The variable contains the actual password text.
+```
+
+These functions are intended for interactive terminals. Some IDE output panels do not support character-by-character terminal input; use the VS Code integrated terminal if necessary. The `star` function handles backspace and restores the terminal's normal input mode after completion or interruption.
 
 ### Custom error messages
 
@@ -121,7 +136,8 @@ postcode = ni.custom(
 - `range` accepts decimal values and returns a `float`; the minimum and maximum are inclusive.
 - `phone` checks formatting only. It does not establish that a number exists, is active, or belongs to a particular person.
 - `email` performs a basic format check, not full email-address verification.
-- `password` is intended for terminal input, not graphical application password fields.
+- `blanks` and `star` are intended for interactive terminal input, not graphical application password fields.
+- `password` remains available as an alias for `blanks`.
 
 ## Requirements
 
