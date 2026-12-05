@@ -12,6 +12,6 @@ def _to_bool(value: str) -> bool:
     raise ValueError
 
 
-def input(prompt: str = "") -> bool:
+def input(prompt: str = "", *, error_message: str = "Please answer yes or no (y/n).") -> bool:
     """Return True for yes/y or False for no/n; retry other answers."""
-    return retry_input(prompt, _to_bool, "Please answer yes or no (y/n).")
+    return retry_input(prompt, _to_bool, error_message)
