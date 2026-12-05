@@ -14,6 +14,6 @@ def _to_email(value: str) -> str:
     return address
 
 
-def input(prompt: str = "") -> str:
+def input(prompt: str = "", *, error_message: str = "Please enter a valid email address.") -> str:
     """Return a basically validated email address, retrying invalid input."""
-    return retry_input(prompt, _to_email, "Please enter a valid email address.")
+    return retry_input(prompt, _to_email, error_message)
