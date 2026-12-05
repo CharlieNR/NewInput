@@ -12,6 +12,6 @@ def _to_number(value: str) -> float:
     return number
 
 
-def input(prompt: str = "") -> float:
+def input(prompt: str = "", *, error_message: str = "Please enter a valid number.") -> float:
     """Return a finite number, repeating the prompt when input is invalid."""
-    return retry_input(prompt, _to_number, "Please enter a valid number.")
+    return retry_input(prompt, _to_number, error_message)
