@@ -8,19 +8,21 @@ from .integer import input as integer
 from .lower import input as lower
 from .number import input as number
 from .password import input as password
+from .password import input as blanks
 from .phone import input as phone
 from .range import input as range
+from ._star import input as star
 from .title import input as title
 from .upper import input as upper
 from .yesno import input as yesno
 
 __all__ = [
     "cap", "lower", "upper", "title", "number", "integer",
-    "email", "yesno", "password", "choice", "range", "phone",
-    "custom", "input",
+    "email", "yesno", "password", "blanks", "star", "choice",
+    "range", "phone", "custom", "input",
 ]
 
-__version__ = "2026.1.3.0"
+__version__ = "2026.1.4.0"
 
 
 def input(prompt: str = "") -> str:
