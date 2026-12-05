@@ -64,6 +64,30 @@ class NewInputTests(unittest.TestCase):
             self.assertEqual(ni.password("Password: "), "secret")
             mocked.assert_called_once_with("Password: ")
 
+    def test_blanks_is_password_alias(self):
+        with patch("newinput.password.getpass.getpass", return_value="secret"):
+            self.assertEqual(ni.blanks("Password: "), "secret")
+
+    def test_star_echoes_mask_and_returns_original_text(self):
+        from newinput import _star
+
+        reader = iter(["s", "e", "c", "r", "e", "t", "\r"])
+        with patch.object(_star, "_get_input_reader", return_value=(lambda: next(reader), lambda: None)):
+            with patch.object(_star.sys.stdout, "write") as write:
+                self.assertEqual(ni.star("Password: "), "secret")
+        self.assertEqual(
+            "".join(call.args[0] for call in write.call_args_list if call.args),
+            "Password: ******\n",
+        )
+
+    def test_star_backspace_edits_value_and_mask(self):
+        from newinput import _star
+
+        reader = iter(["a", "b", "\b", "c", "\r"])
+        with patch.object(_star, "_get_input_reader", return_value=(lambda: next(reader), lambda: None)):
+            with patch.object(_star.sys.stdout, "write"):
+                self.assertEqual(ni.star("Password: "), "ac")
+
     def test_choice_returns_selected_option(self):
         with patch.object(builtins, "input", side_effect=["purple", "Green"]):
             with patch("builtins.print"):
