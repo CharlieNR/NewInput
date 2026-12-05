@@ -17,5 +17,8 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
+[project.scripts]
+newimport = "newinput.__main__:main"
+
 [tool.setuptools]
 packages = ["newinput"]
