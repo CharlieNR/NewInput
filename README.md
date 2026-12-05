@@ -2,6 +2,18 @@
 
 A lightweight Python package that adds convenient transformations and validation to ordinary terminal input, with type information for editor autocomplete and IntelliSense.
 
+## Versioning
+
+NewInput uses **ChronosVer**:
+
+`YEAR.MAJOR.MINOR.BUGFIXES`
+
+The current version, `2026.1.2.0`, means:
+- `2026`: release year
+- `1`: major version
+- `2`: minor version
+- `0`: bug-fix releases
+
 ## Install
 
 Install directly from this GitHub repository:
@@ -28,39 +40,47 @@ Run this in your terminal:
 newimport --version
 ```
 
-It prints the installed NewInput version, for example:
+It prints the installed NewInput version:
 
 ```text
-newimport 1.2.0
+newimport 2026.1.2.0
+```
+
+You can also check it from Python:
+
+```python
+import newinput as ni
+
+print(ni.__version__)
 ```
 
 ## Editor autocomplete
 
 NewInput includes inline Python type annotations, descriptive docstrings and the PEP 561 `py.typed` marker. Editors and language servers that support Python type information (including VS Code with Pylance) can use these to provide:
 
-- Suggestions for public members after typing `ni.`
+- Suggestions for public functions after typing `ni.`
 - Function signatures and parameter types.
-- Return types, such as `float` for `ni.number.input()` and `bool` for `ni.yesno.input()`.
+- Return types, such as `float` for `ni.number()` and `bool` for `ni.yesno()`.
 - Documentation when hovering over a function.
 
 For VS Code, install the Python extension and use Pylance as the language server. Make sure VS Code is using the same Python environment into which NewInput was installed.
 
 ## Usage
 
-Import the package as `ni`:
+Import the package as `ni` and call each helper directly:
 
 ```python
 import newinput as ni
 
-name = ni.cap.input("Enter your name: ")
-code = ni.lower.input("Enter your code: ")
-shout = ni.upper.input("Enter a word: ")
-title = ni.title.input("Enter a title: ")
+name = ni.cap("Enter your name: ")
+code = ni.lower("Enter your code: ")
+shout = ni.upper("Enter a word: ")
+title = ni.title("Enter a title: ")
 
-price = ni.number.input("Enter a price: ")
-age = ni.integer.input("Enter your age: ")
-address = ni.email.input("Enter your email: ")
-confirmed = ni.yesno.input("Continue? ")
+price = ni.number("Enter a price: ")
+age = ni.integer("Enter your age: ")
+address = ni.email("Enter your email: ")
+confirmed = ni.yesno("Continue? ")
 
 print(name, code, shout, title)
 print(price, age, address, confirmed)
@@ -72,10 +92,10 @@ print(price, age, address, confirmed)
 
 | Function | Behaviour | Example |
 | --- | --- | --- |
-| `ni.cap.input(prompt)` | Uppercases the first character and preserves the rest | `cHaRlIe` → `CHaRlIe` |
-| `ni.lower.input(prompt)` | Converts the entire response to lowercase | `HELLO` → `hello` |
-| `ni.upper.input(prompt)` | Converts the entire response to uppercase | `hello` → `HELLO` |
-| `ni.title.input(prompt)` | Converts text to title case | `john smith` → `John Smith` |
+| `ni.cap(prompt)` | Uppercases the first character and preserves the rest | `cHaRlIe` → `CHaRlIe` |
+| `ni.lower(prompt)` | Converts the entire response to lowercase | `HELLO` → `hello` |
+| `ni.upper(prompt)` | Converts the entire response to uppercase | `hello` → `HELLO` |
+| `ni.title(prompt)` | Converts text to title case | `john smith` → `John Smith` |
 
 ### Validated input
 
@@ -83,10 +103,10 @@ Invalid entries display an error and repeat the same prompt until a valid respon
 
 | Function | Behaviour | Return type |
 | --- | --- | --- |
-| `ni.number.input(prompt)` | Accepts finite numbers, including decimals | `float` |
-| `ni.integer.input(prompt)` | Accepts whole numbers | `int` |
-| `ni.email.input(prompt)` | Checks basic email-address formatting | `str` |
-| `ni.yesno.input(prompt)` | Accepts `yes`, `no`, `y` or `n`, case-insensitively | `bool` |
+| `ni.number(prompt)` | Accepts finite numbers, including decimals | `float` |
+| `ni.integer(prompt)` | Accepts whole numbers | `int` |
+| `ni.email(prompt)` | Checks basic email-address formatting | `str` |
+| `ni.yesno(prompt)` | Accepts `yes`, `no`, `y` or `n`, case-insensitively | `bool` |
 
 For `yesno`, yes/y returns `True`; no/n returns `False`.
 
