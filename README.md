@@ -1,6 +1,6 @@
 # NewInput
 
-A lightweight Python package that adds convenient transformations and validation to ordinary terminal input.
+A lightweight Python package that adds convenient transformations and validation to ordinary terminal input, with type information for editor autocomplete and IntelliSense.
 
 ## Install
 
@@ -18,11 +18,11 @@ To install the latest version from the GitHub repository, run this in your termi
 python -m pip install --upgrade git+https://github.com/CharlieNR/NewInput.git
 ```
 
-This updates the installed package in the Python environment associated with the `python` command.
+This updates the package in the Python environment associated with the `python` command.
 
 ## Check the installed version
 
-After installing NewInput, run:
+Run this in your terminal:
 
 ```bash
 newimport --version
@@ -31,8 +31,19 @@ newimport --version
 It prints the installed NewInput version, for example:
 
 ```text
-newimport 1.1.0
+newimport 1.2.0
 ```
+
+## Editor autocomplete
+
+NewInput includes inline Python type annotations, descriptive docstrings and the PEP 561 `py.typed` marker. Editors and language servers that support Python type information (including VS Code with Pylance) can use these to provide:
+
+- Suggestions for public members after typing `ni.`
+- Function signatures and parameter types.
+- Return types, such as `float` for `ni.number.input()` and `bool` for `ni.yesno.input()`.
+- Documentation when hovering over a function.
+
+For VS Code, install the Python extension and use Pylance as the language server. Make sure VS Code is using the same Python environment into which NewInput was installed.
 
 ## Usage
 
