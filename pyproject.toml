@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "newinput"
-version = "1.0.0"
-description = "Simple input helpers for capitalising or lowercasing user input."
+version = "1.1.0"
+description = "Simple input helpers for transforming and validating user input."
 readme = "README.md"
 requires-python = ">=3.8"
 license = {file = "LICENSE"}
 authors = [{name = "Charlie Needler"}]
-keywords = ["input", "capitalisation", "lowercase", "utilities"]
+keywords = ["input", "capitalisation", "validation", "utilities"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
