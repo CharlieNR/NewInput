@@ -2,17 +2,6 @@
 
 A lightweight Python package that adds convenient transformations and validation to ordinary terminal input, with type information for editor autocomplete and IntelliSense.
 
-## Versioning
-
-NewInput uses **ChronosVer**:
-
-`YEAR.MAJOR.MINOR.BUGFIXES`
-
-The current version, `2026.1.2.0`, means:
-- `2026`: release year
-- `1`: major version
-- `2`: minor version
-- `0`: bug-fix releases
 
 ## Install
 
@@ -53,17 +42,6 @@ import newinput as ni
 
 print(ni.__version__)
 ```
-
-## Editor autocomplete
-
-NewInput includes inline Python type annotations, descriptive docstrings and the PEP 561 `py.typed` marker. Editors and language servers that support Python type information (including VS Code with Pylance) can use these to provide:
-
-- Suggestions for public functions after typing `ni.`
-- Function signatures and parameter types.
-- Return types, such as `float` for `ni.number()` and `bool` for `ni.yesno()`.
-- Documentation when hovering over a function.
-
-For VS Code, install the Python extension and use Pylance as the language server. Make sure VS Code is using the same Python environment into which NewInput was installed.
 
 ## Usage
 
