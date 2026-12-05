@@ -1,6 +1,6 @@
 """Input helpers that uppercase the first character."""
 
-from builtins import input as _builtin_input
+import builtins
 
 
 def input(prompt: str = "") -> str:
@@ -9,7 +9,7 @@ def input(prompt: str = "") -> str:
     All remaining characters are preserved exactly as entered.
     Empty input is returned unchanged.
     """
-    value = _builtin_input(prompt)
+    value = builtins.input(prompt)
     if not value:
         return value
     return value[0].upper() + value[1:]
