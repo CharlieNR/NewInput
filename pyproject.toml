@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "newinput"
-version = "1.1.0"
+version = "1.2.0"
 description = "Simple input helpers for transforming and validating user input."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -22,3 +22,4 @@ newimport = "newinput.__main__:main"
 
 [tool.setuptools]
 packages = ["newinput"]
+package-data = {newinput = ["py.typed"]}
