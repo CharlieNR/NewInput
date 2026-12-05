@@ -4,11 +4,7 @@ import builtins
 
 
 def input(prompt: str = "") -> str:
-    """Read input and uppercase its first character.
-
-    All remaining characters are preserved exactly as entered.
-    Empty input is returned unchanged.
-    """
+    """Uppercase the first character and preserve the rest."""
     value = builtins.input(prompt)
     if not value:
         return value
