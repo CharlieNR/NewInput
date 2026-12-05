@@ -1,4 +1,5 @@
 import builtins
+import getpass
 import unittest
 from unittest.mock import patch
 
@@ -60,12 +61,12 @@ class NewInputTests(unittest.TestCase):
                 self.assertTrue(ni.yesno("Continue? "))
 
     def test_password_uses_getpass(self):
-        with patch("newinput.password.getpass.getpass", return_value="secret") as mocked:
+        with patch("getpass.getpass", return_value="secret") as mocked:
             self.assertEqual(ni.password("Password: "), "secret")
             mocked.assert_called_once_with("Password: ")
 
     def test_blanks_is_password_alias(self):
-        with patch("newinput.password.getpass.getpass", return_value="secret"):
+        with patch("getpass.getpass", return_value="secret"):
             self.assertEqual(ni.blanks("Password: "), "secret")
 
     def test_star_echoes_mask_and_returns_original_text(self):
